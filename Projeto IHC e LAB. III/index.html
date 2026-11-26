@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyUp</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <div class="barra-acessibilidade" role="region" aria-label="Recursos de acessibilidade">
+        <span>Acessibilidade:</span>
+        <div class="acoes-acessibilidade">
+            <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button type="button" id="btn-resetar-fonte" aria-label="Restaurar tamanho padrão da fonte">A</button>
+            <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" id="btn-alto-contraste" aria-pressed="false">Alto contraste</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="marca-header">
+            <h1><a href="index.html">StudyUp</a></h1>
+            <span class="subtitulo-header">Carreiras &amp; Mentoria</span>
+        </div>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="mentores.html">Mentores</a></li>
+                <li><a href="vagas.html">Vagas</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html" class="nav-destaque">Cadastre-se</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="conteudo-principal" tabindex="-1">
+        <section class="hero-inicio">
+            <div class="hero-texto">
+                <span class="etiqueta-hero">Plataforma de orientação profissional</span>
+                <h2>Encontre o caminho para sua carreira</h2>
+                <p>Conecte-se com profissionais experientes, desenvolva suas habilidades e encontre oportunidades reais para iniciar sua trajetória.</p>
+                <div class="hero-acoes">
+                    <a class="btn" href="cadastro.html">Começar agora</a>
+                </div>
+            </div>
+
+            <figure class="hero-imagem">
+                <div class="foto-moldura" tabindex="0">
+                    <img src="imagens/av1.jpg" alt="Estudante concentrada utilizando notebook durante os estudos">
+                    <span class="descricao-imagem" aria-hidden="true">Estudante concentrada utilizando notebook durante os estudos</span>
+                </div>
+                <figcaption>Prepare-se para o mercado no seu ritmo</figcaption>
+            </figure>
+        </section>
+
+        <section aria-label="Etapas da sua jornada">
+            <ol>
+                <li><a href="caminho.html">Conheça seu caminho</a></li>
+                <li><a href="mentores.html">Encontre um mentor</a></li>
+                <li><a href="habilidades.html">Desenvolva habilidades</a></li>
+                <li><a href="vagas.html">Encontre vagas</a></li>
+            </ol>
+        </section>
+    </div>
+
+    <script src="../static/acessibilidade.js" defer></script>
+</body>
+</html>

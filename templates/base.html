@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StudyUp{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <div class="barra-acessibilidade" role="region" aria-label="Recursos de acessibilidade">
+        <span>Acessibilidade:</span>
+        <div class="acoes-acessibilidade">
+            <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button type="button" id="btn-resetar-fonte" aria-label="Restaurar tamanho padrão da fonte">A</button>
+            <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" id="btn-alto-contraste" aria-pressed="false">Alto contraste</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="marca-header">
+            <h1><a href="{{ url_for('index') }}">StudyUp</a></h1>
+            <span class="subtitulo-header">Carreiras &amp; Mentoria</span>
+        </div>
+        {% block cabecalho %}
+        <nav aria-label="Navegação principal">
+            <ul>
+                {% block nav %}{% endblock %}
+                {% block auth %}
+                {% if session.get('usuario_id') %}
+                <li><a href="{{ url_for('sair') }}">Sair</a></li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('cadastro') }}" class="nav-destaque">Cadastre-se</a></li>
+                {% endif %}
+                {% endblock %}
+            </ul>
+        </nav>
+        {% endblock %}
+    </header>
+
+    {% for mensagem in get_flashed_messages() %}
+    <p role="status" aria-live="polite">{{ mensagem }}</p>
+    {% endfor %}
+
+    <div id="conteudo-principal" tabindex="-1">
+        {% block conteudo %}{% endblock %}
+    </div>
+
+    {% block rodape %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='acessibilidade.js') }}" defer></script>
+</body>
+</html>

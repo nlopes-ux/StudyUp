@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ vaga.titulo }} | StudyUp{% endblock %}
+
+{% block nav %}
+<li><a href="{{ url_for('index') }}">Início</a></li>
+<li><a href="{{ url_for('mentores') }}">Mentores</a></li>
+<li><a href="{{ url_for('vagas') }}">Vagas</a></li>
+{% endblock %}
+
+{% block conteudo %}
+<main>
+    <a class="voltar" href="{{ url_for('vagas') }}">← Voltar para oportunidades</a>
+
+    <article class="card" id="detalhes">
+        <h2>{{ vaga.titulo }}</h2>
+        <p><strong>Área:</strong> {{ vaga.area }}</p>
+        <p><strong>Modalidade:</strong> {{ vaga.modalidade }}</p>
+        <p><strong>Local:</strong> {{ vaga.local }}</p>
+        <p>{{ vaga.descricao }}</p>
+    </article>
+
+    <section class="card">
+        <h3>Candidate-se</h3>
+        {% if enviada %}
+        <p id="sucesso">Candidatura enviada e salva com sucesso!</p>
+        {% else %}
+        <form id="form-candidatura" method="post" action="{{ url_for('oportunidade', vaga_id=vaga.id) }}">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" value="{{ nome }}" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" value="{{ email }}" required>
+
+            <label for="mensagem">Fale um pouco sobre você</label>
+            <textarea id="mensagem" name="sobre_voce" rows="4">{{ sobre_voce }}</textarea>
+
+            <button type="submit" class="btn">Enviar candidatura</button>
+        </form>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
+
+{% block rodape %}
+<aside><p>StudyUp - Conectando você ao seu futuro.</p></aside>
+{% endblock %}

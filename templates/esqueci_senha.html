@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Recuperar senha - StudyUp{% endblock %}
+
+{% block cabecalho %}
+<p>Seu futuro começa com uma oportunidade!</p>
+{% endblock %}
+
+{% block conteudo %}
+<main>
+    <section>
+        <article>
+            <h2>Esqueceu sua senha?</h2>
+            <p>Informe o e-mail cadastrado para recuperar o acesso à sua conta.</p>
+
+            <form method="post" action="{{ url_for('esqueci_senha') }}" class="form-login">
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email"
+                    placeholder="Digite seu e-mail" required>
+                </p>
+
+                <button type="submit">Recuperar senha</button>
+            </form>
+
+            {% if link_recuperacao %}
+            <p>
+                <strong>Link de recuperação:</strong>
+                <a href="{{ link_recuperacao }}">Clique aqui para redefinir sua senha</a>
+            </p>
+            {% endif %}
+
+            <p><a href="{{ url_for('login') }}">Voltar ao login</a></p>
+            <p><a href="{{ url_for('index') }}">Voltar ao início</a></p>
+        </article>
+    </section>
+</main>
+{% endblock %}
+
+{% block rodape %}
+<aside><p>StudyUp - Conectando você ao seu futuro.</p></aside>
+{% endblock %}

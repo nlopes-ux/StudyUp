@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}StudyUp - Conheça seu caminho{% endblock %}
+
+{% block nav %}
+<li><a href="{{ url_for('index') }}">Início</a></li>
+<li><a href="{{ url_for('mentores') }}">Mentores</a></li>
+<li><a href="{{ url_for('vagas') }}">Vagas</a></li>
+{% endblock %}
+
+{% block conteudo %}
+<main>
+    <article>
+        <h2>CONHEÇA SEU CAMINHO ATÉ O EMPREGO</h2>
+        <p>Siga este passo a passo prático dentro do StudyUp para sair do planejamento e conquistar sua oportunidade no mercado.</p>
+    </article>
+
+    <section>
+        <h2>SUA JORNADA NA STUDYUP</h2>
+    </section>
+
+    <section>
+        <h3>1. Crie sua conta e escolha sua área</h3>
+        <p>Defina o curso ou campo profissional em que você deseja atuar (como Tecnologia, Direito, Saúde, Mecânica, Agricultura ou Educação) para direcionar seus próximos passos.</p>
+        {% if session.get('usuario_id') %}
+        <p><strong>Você já está conectado!</strong> Continue para o próximo passo da sua jornada.</p>
+        <a href="{{ url_for('mentores') }}">Ir para mentores</a>
+        {% else %}
+        <a href="{{ url_for('cadastro') }}">Criar minha conta</a>
+        {% endif %}
+    </section>
+
+    <section>
+        <h3>2. Encontre um mentor da área</h3>
+        <p>Converse com profissionais que já trabalham no mercado. Um mentor ajuda você a entender a rotina da profissão, escolher o que estudar primeiro e evitar erros comuns.</p>
+        <a href="{{ url_for('mentores') }}">Conhecer mentores</a>
+    </section>
+
+    <section id="habilidades">
+        <h3>3. Desenvolva suas habilidades</h3>
+        <p>Organize uma rotina semanal de estudos combinando teoria e prática. Crie pequenos projetos, participe de atividades acadêmicas e fortaleça comunicação e trabalho em equipe.</p>
+        <a href="{{ url_for('habilidades') }}">Ver guia de habilidades</a>
+    </section>
+
+    <section>
+        <h3>4. Prepare seu currículo e portfólio</h3>
+        <p>Reúna sua formação, cursos, experiências práticas e projetos em um currículo claro e objetivo. Adapte a apresentação do seu perfil para a área da vaga desejada.</p>
+    </section>
+
+    <section>
+        <h3>5. Candidate-se às vagas</h3>
+        <p>Acesse o mural de oportunidades do StudyUp, compare área, modalidade (presencial ou híbrido) e requisitos, e envie sua candidatura para estágios ou vagas iniciais.</p>
+        <a href="{{ url_for('vagas') }}">Ver vagas disponíveis</a>
+    </section>
+
+    <section>
+        <h3>6. Prepare-se para a entrevista e evolua</h3>
+        <p>Revise os requisitos da vaga, pratique falar sobre o que você aprendeu nos estudos e peça orientações finais ao seu mentor. A cada processo seletivo, use os feedbacks para chegar mais forte até a contratação.</p>
+        <a href="{{ url_for('index') }}">Voltar ao início</a>
+    </section>
+</main>
+{% endblock %}
+
+{% block rodape %}
+<aside><p>StudyUp - Conectando você ao seu futuro.</p></aside>
+{% endblock %}

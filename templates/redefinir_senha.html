@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Redefinir senha - StudyUp{% endblock %}
+
+{% block cabecalho %}
+<p>Seu futuro começa com uma oportunidade!</p>
+{% endblock %}
+
+{% block conteudo %}
+<main>
+    <section>
+        <article>
+            <h2>Definir nova senha</h2>
+            <p>Escolha uma nova senha para sua conta.</p>
+
+            <form method="post" action="{{ url_for('redefinir_senha', token=token) }}" class="form-login">
+                <p>
+                    <label for="senha">Nova senha:</label>
+                    <input type="password" id="senha" name="senha"
+                    placeholder="Digite a nova senha" required>
+                </p>
+
+                <p>
+                    <label for="confirmar">Confirmar nova senha:</label>
+                    <input type="password" id="confirmar" name="confirmar"
+                    placeholder="Digite a nova senha novamente" required>
+                </p>
+
+                <button type="submit">Salvar nova senha</button>
+            </form>
+
+            <p><a href="{{ url_for('login') }}">Voltar ao login</a></p>
+            <p><a href="{{ url_for('index') }}">Voltar ao início</a></p>
+        </article>
+    </section>
+</main>
+{% endblock %}
+
+{% block rodape %}
+<aside><p>StudyUp - Conectando você ao seu futuro.</p></aside>
+{% endblock %}

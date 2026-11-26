@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<li><a href="{{ url_for('mentores') }}">Mentores</a></li>
+<li><a href="{{ url_for('vagas') }}">Vagas</a></li>
+{% endblock %}
+
+{% block conteudo %}
+<section class="hero-inicio">
+    <div class="hero-texto">
+        <span class="etiqueta-hero">Plataforma de orientação profissional</span>
+        <h2>Encontre o caminho para sua carreira</h2>
+        <p>Conecte-se com profissionais experientes, desenvolva suas habilidades e encontre oportunidades reais para iniciar sua trajetória.</p>
+        <div class="hero-acoes">
+            {% if session.get('usuario_id') %}
+            <a class="btn" href="{{ url_for('caminho') }}">Ver minha jornada</a>
+            {% else %}
+            <a class="btn" href="{{ url_for('cadastro') }}">Começar agora</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <figure class="hero-imagem">
+        <div class="foto-moldura" tabindex="0">
+            <img src="{{ url_for('static', filename='imagens/av1.jpg') }}" alt="Estudante concentrada utilizando notebook durante os estudos">
+            <span class="descricao-imagem" aria-hidden="true">Estudante concentrada utilizando notebook durante os estudos</span>
+        </div>
+        <figcaption>Prepare-se para o mercado no seu ritmo</figcaption>
+    </figure>
+</section>
+
+<section aria-label="Etapas da sua jornada">
+    <ol>
+        <li><a href="{{ url_for('caminho') }}">Conheça seu caminho</a></li>
+        <li><a href="{{ url_for('mentores') }}">Encontre um mentor</a></li>
+        <li><a href="{{ url_for('habilidades') }}">Desenvolva habilidades</a></li>
+        <li><a href="{{ url_for('vagas') }}">Encontre vagas</a></li>
+    </ol>
+</section>
+{% endblock %}

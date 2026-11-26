@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}StudyUp - Desenvolva suas habilidades{% endblock %}
+
+{% block nav %}
+<li><a href="{{ url_for('index') }}">Início</a></li>
+<li><a href="{{ url_for('mentores') }}">Mentores</a></li>
+<li><a href="{{ url_for('vagas') }}">Vagas</a></li>
+{% endblock %}
+
+{% block conteudo %}
+<main>
+    <article>
+        <h2>DESENVOLVA SUAS HABILIDADES</h2>
+        <p>Fortaleça seus estudos, sua comunicação e sua prática diária para se destacar nos processos seletivos.</p>
+    </article>
+
+    <section>
+        <h2>PASSO A PASSO DE EVOLUÇÃO</h2>
+    </section>
+
+    <section>
+        <h3>1. Estudos: organize sua rotina</h3>
+        <p>Separe horários fixos na semana (mesmo que 30 a 60 minutos por dia) para estudar os fundamentos da sua área, fazer resumos próprios e revisar o que aprendeu sem acumular conteúdo.</p>
+    </section>
+
+    <section>
+        <h3>2. Estudos: foque no que o mercado pede</h3>
+        <p>Observe os requisitos mais comuns das vagas da sua área, escolha até três competências prioritárias por mês e peça orientação para direcionar seus estudos.</p>
+        <a href="{{ url_for('mentores') }}">Conversar com um mentor</a>
+    </section>
+
+    <section>
+        <h3>3. Comunicação: clareza ao falar e escrever</h3>
+        <p>Pratique explicar o que você está estudando em linguagem simples, revise a escrita de e-mails e mensagens profissionais e exercite a escuta ativa ao trabalhar em equipe.</p>
+    </section>
+
+    <section>
+        <h3>4. Comunicação: prepare sua apresentação</h3>
+        <p>Monte um resumo de 1 a 2 minutos contando quem você é, qual curso ou área segue e o que busca aprender. Isso traz segurança para entrevistas, dinâmicas e contatos profissionais.</p>
+    </section>
+
+    <section>
+        <h3>5. Práticas: transforme teoria em ação</h3>
+        <p>Aplique o conhecimento em pequenos projetos, estudos de caso, atividades acadêmicas, simulações ou ações voluntárias. Errar e ajustar na prática acelera o aprendizado.</p>
+        <a href="{{ url_for('caminho') }}">Ver jornada completa</a>
+    </section>
+
+    <section>
+        <h3>6. Práticas: registre resultados e candidate-se</h3>
+        <p>Anote cada projeto ou experiência prática no seu currículo e coloque suas habilidades à prova participando de seleções para estágios e vagas iniciais.</p>
+        <a href="{{ url_for('vagas') }}">Explorar vagas abertas</a>
+    </section>
+</main>
+{% endblock %}
+
+{% block rodape %}
+<aside><p>StudyUp - Conectando você ao seu futuro.</p></aside>
+{% endblock %}

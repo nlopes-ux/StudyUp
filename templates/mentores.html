@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}StudyUp - Mentores{% endblock %}
+
+{% block nav %}
+<li><a href="{{ url_for('index') }}">Início</a></li>
+<li><a href="{{ url_for('vagas') }}">Vagas</a></li>
+{% endblock %}
+
+{% block conteudo %}
+<article>
+    <h2>ENCONTRE O SEU MENTOR</h2>
+    <p>Profissionais prontos para compartilhar conhecimento e experiência</p>
+</article>
+
+{% for m in mentores %}
+<figure>
+    <div class="foto-moldura" tabindex="0">
+        <img src="{{ url_for('static', filename='imagens/' ~ m.foto) }}" alt="Foto profissional de {{ m.nome }}, {{ m.profissao }} na área de {{ m.area }}">
+        <span class="descricao-imagem" aria-hidden="true">Foto profissional de {{ m.nome }}, {{ m.profissao }} ({{ m.area }})</span>
+    </div>
+    <figcaption>
+        <strong>{{ m.nome }} - {{ m.profissao }}</strong>
+        {% if m.telefone %}
+        <p class="contato-mentor">
+            Contato: <a href="tel:+55{{ m.telefone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ m.telefone }}</a>
+        </p>
+        {% endif %}
+    </figcaption>
+</figure>
+{% endfor %}
+{% endblock %}
