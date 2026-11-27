@@ -2,6 +2,8 @@ from flask import Flask, flash, redirect, render_template, request, session, url
 
 import banco
 
+banco.criar_banco()
+
 app = Flask(__name__)
 app.secret_key = "studyup-chave-secreta"
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
-CAMINHO = Path(__file__).with_name("studyup.db")
+CAMINHO = Path("/tmp/studyup.db")
 
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS areas (
